@@ -48,7 +48,7 @@ rm -rf %{buildroot}
 mkdir -p %{buildroot}@@PREFIX@@
 mkdir -p %{buildroot}/usr/lib/systemd/system
 install -p  %{SOURCE1} %{buildroot}/usr/lib/systemd/system
-cd %{buildroot}@@PREFIX@@ ; gtar -xf %{SOURCE0} --strip-components=1
+cd %{buildroot}@@PREFIX@@ ; tar -xf %{SOURCE0} --strip-components=1
 
 %clean
 

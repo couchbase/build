@@ -1,13 +1,9 @@
-Source: @@PRODUCT@@
+Package: @@PRODUCT@@
+Version: @@PRODUCT_VERSION@@
 Section: web
 Priority: extra
 Maintainer: Couchbase <support@couchbase.com>
-Build-Depends: debhelper (>= 10)
-Standards-Version: 3.8.1
-Homepage: http://couchbase.com
-
-Package: @@PRODUCT@@
-Architecture: any
-Depends: zlib1g
+Architecture: @@DEB_ARCH@@
+Depends: zlib1g, init-system-helpers
 Description: @@PRODUCT@@
 Replaces: any

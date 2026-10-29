@@ -1,0 +1,20 @@
+#!/bin/sh -e
+
+case "${1}" in
+    remove)
+    if command -v deb-systemd-invoke >/dev/null 2>&1; then
+        deb-systemd-invoke stop @@PRODUCT@@.service || true
+    fi
+    if command -v deb-systemd-helper >/dev/null 2>&1; then
+        deb-systemd-helper disable @@PRODUCT@@.service >/dev/null || true
+    fi
+    ;;
+
+    purge)
+    if command -v deb-systemd-helper >/dev/null 2>&1; then
+        deb-systemd-helper purge @@PRODUCT@@.service >/dev/null || true
+    fi
+    ;;
+esac
+
+exit 0
